@@ -164,6 +164,15 @@ header.text-white button:not(.bg-white\/90) {
   contain: layout paint;
 }
 
+.fixed.inset-0.z-10.bg-white\/75 [role="alert"].rounded-full {
+  background-color: #18181b !important;
+  border: 1.5px solid #3f3f46;
+}
+
+.fixed.inset-0.z-10.bg-white\/75 .animate-spin {
+  color: #f59e0b !important;
+}
+
 .relative.flex-1.overflow-auto .bg-white\/90,
 .relative.flex-1.overflow-auto .bg-white\/80 {
   background-color: #18181b !important;
@@ -193,13 +202,38 @@ header.text-white button:not(.bg-white\/90) {
   margin-bottom: 10px;
 }
 
+.bg-gray-400 {
+  background-color: #27272a !important;
+  box-shadow: inset 0 0 0 1px #3f3f46;
+  color: #e4e4e7 !important;
+}
+
+[role="alert"].bg-yellow-200 {
+  background-color: #1f1f23 !important;
+  border-block: 1px solid #d97706 !important;
+  color: #fde68a !important;
+}
+
+[role="alert"].bg-red-200 {
+  background-color: #1f1f23 !important;
+  border-block: 1px solid #dc2626 !important;
+  color: #fca5a5 !important;
+}
+
 .bg-yellow-100 {
-  background-color: #29200b !important;
-  color: #fef08a !important;
+  background-color: #18181b !important;
+  border-color: #d97706 !important;
+  color: #f4f4f5 !important;
+}
+
+h3.bg-yellow-400 {
+  background-color: #1f1f23 !important;
+  border-bottom: 1px solid #d97706 !important;
+  color: #fde68a !important;
 }
 
 .bg-yellow-100 :where(.dividers > :not(:last-child)) {
-  border-bottom-color: rgba(250, 200, 0, 0.25) !important;
+  border-bottom-color: #27272a !important;
 }
 
 .bg-yellow-100 ul.dividers > li {
