@@ -21,7 +21,7 @@ if (window.location.href === bg1Url + 'start.html') {
 } else {
   document.open();
   document.write(
-    `<!doctype html><link rel=stylesheet href="${bg1Url}bg1.css"><body>`
+    `<!doctype html><meta name="theme-color" content="#0d0d0f"><meta name="color-scheme" content="dark"><link rel=stylesheet href="${bg1Url}bg1.css"><body>`
   );
   const script = document.createElement('script');
   script.type = 'module';
