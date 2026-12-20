@@ -63,7 +63,8 @@ header.text-white button:not(.bg-white\/90) {
 }
 
 /* Main scrollable pane & ride cards */
-.relative.flex-1.overflow-auto > ul.dividers:first-child {
+.relative.flex-1.overflow-auto > ul.dividers,
+.relative.flex-1.overflow-auto > ul > li > ul.dividers {
   margin-top: 12px;
 }
 
@@ -90,6 +91,10 @@ header.text-white button:not(.bg-white\/90) {
 /* Muted labels & standby pills */
 .text-gray-500 {
   color: #a1a1aa !important;
+}
+
+.text-red-d {
+  color: #f87171 !important;
 }
 
 .border-gray-500.bg-gray-50 {
@@ -152,6 +157,21 @@ header.text-white button:not(.bg-white\/90) {
 .relative.flex-1.overflow-auto .bg-white\/80 {
   background-color: #18181b !important;
   color: #f4f4f5 !important;
+}
+
+.relative.flex-1.overflow-auto .bg-white\/75 {
+  background-color: #18181b !important;
+  border-color: #3f3f46 !important;
+  color: #e4e4e7 !important;
+}
+
+.relative.flex-1.overflow-auto .bg-gray-200 {
+  background-color: #1f1f23 !important;
+  color: #a1a1aa !important;
+}
+
+.relative.flex-1.overflow-auto .bg-gray-200 > button {
+  border-color: #27272a !important;
 }
 
 .relative.flex-1.overflow-auto > h2.-mx-3.text-white {
