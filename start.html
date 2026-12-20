@@ -6,6 +6,8 @@
 <title>BG1 Start</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://disneyworld.disney.go.com">
+<link rel="preconnect" href="https://disneyland.disney.go.com">
 <style>
   *, *::before, *::after {
     box-sizing: border-box;
@@ -171,6 +173,12 @@
     box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
     flex-shrink: 0;
   }
+
+  @media (max-height: 480px) {
+    html, body {
+      overflow-y: auto;
+    }
+  }
 </style>
 
 <div class="shell">
@@ -182,7 +190,7 @@
     >
   </header>
 
-  <main class="resorts">
+  <main class="resorts" aria-label="Choose a Disney resort">
     <a class="resort-card" href="https://disneyworld.disney.go.com/vas/">
       <div class="resort-meta">
         <span class="resort-name">Walt Disney World</span>
