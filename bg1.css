@@ -63,6 +63,10 @@ header.text-white button:not(.bg-white\/90) {
 }
 
 /* Main scrollable pane & ride cards */
+.relative.flex-1.overflow-auto {
+  overscroll-behavior-y: contain;
+}
+
 .relative.flex-1.overflow-auto > ul.dividers,
 .relative.flex-1.overflow-auto > ul > li > ul.dividers {
   margin-top: 12px;
@@ -78,6 +82,9 @@ header.text-white button:not(.bg-white\/90) {
   border-radius: 14px;
   padding: 14px 16px;
   margin-bottom: 10px;
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 98px;
 }
 
 .relative.flex-1.overflow-auto ul.dividers > li h3 {
@@ -132,7 +139,7 @@ header.text-white button:not(.bg-white\/90) {
 [data-testid="shade"] > .bg-white,
 [data-testid="shade"] > ul.bg-white {
   border: 1px solid #27272a;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
 }
 
 [data-testid="shade"] :where(.dividers > :not(:last-child)) {
@@ -151,6 +158,10 @@ header.text-white button:not(.bg-white\/90) {
 
 .fixed.inset-0.z-10.bg-white\/75 {
   background-color: rgba(13, 13, 15, 0.78) !important;
+}
+
+.fixed.inset-0.z-10.bg-white\/75 > div {
+  contain: layout paint;
 }
 
 .relative.flex-1.overflow-auto .bg-white\/90,
@@ -209,7 +220,7 @@ header.text-white button:not(.bg-white\/90) {
   font-size: 1.2rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.01em;
-  transition: transform 120ms ease, background-color 120ms ease;
+  transition: transform 120ms ease;
 }
 
 .fixed.bottom-0.left-0 button:active {
