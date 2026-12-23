@@ -29,9 +29,9 @@ header.text-white {
 }
 
 header.text-white button.bg-white\/90 {
-  background-color: #f4f4f5;
-  color: #18181b;
-  border-color: rgba(255, 255, 255, 0.14);
+  background-color: #1e2026;
+  color: #f4f4f5;
+  border-color: #2e323d;
 }
 
 header.text-white button:not(.bg-white\/90) {
@@ -293,6 +293,10 @@ h3.bg-yellow-400 {
   margin-right: calc(var(--spacing) * 1.5);
 }
 
+.pb-8 {
+  padding-bottom: calc(var(--spacing) * 8);
+}
+
 /* Prevent horizontal overflow in TipBoard dock & cards (overrides _aCss) */
 .fixed.inset-0 header.bg1-hdr > div.bg1-dock {
   flex-wrap: wrap;
@@ -348,16 +352,16 @@ h3.bg-yellow-400 {
   }
 
   .flex-1.overflow-auto .dividers > li.bg1-card .bg1-ll-grp {
-    gap: 4px;
+    gap: 8px;
   }
 
   .flex-1.overflow-auto .dividers > li.bg1-card .bg1-win-wrap {
-    padding: 0 6px;
-    font-size: 11px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 
   .flex-1.overflow-auto .dividers > li.bg1-card button.bg1-ll-btn {
-    padding: 0 8px !important;
-    font-size: 11px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
   }
 }
