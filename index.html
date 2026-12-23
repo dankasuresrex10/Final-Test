@@ -7,14 +7,33 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script id="bm-script">
   (() => {
-    var u = 'https://dankasuresrex10.github.io/Final-Test/', d = document;
+    var u = 'https://dankasuresrex10.github.io/Final-Test/', d = document, w = window;
     if (origin.match(/https:\/\/.+\.disney(?:\.go)?\.com/)) {
+      if (w.__bg1Loaded) return;
+      w.__bg1Loaded = 1;
       d.open();
-      d.write('<!doctype html><meta name="theme-color" content="#0d0d0f"><meta name="color-scheme" content="dark"><link rel=stylesheet href="' + u + 'bg1.css"><body>');
-      var s = d.createElement('script');
-      s.type = 'module';
-      s.src = u + 'bg1.js';
-      d.head.appendChild(s);
+      d.write('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d0d0f"><meta name="color-scheme" content="dark"><link rel=stylesheet href="' + u + 'bg1.css"><body>');
+      var load = function (q) {
+        var s = d.createElement('script');
+        s.type = 'module';
+        s.src = u + 'bg1.js' + (q ? '?r=' + Date.now() : '');
+        s.onerror = function () {
+          w.__bg1Loaded = 0;
+          d.close();
+          d.body.style.cssText = 'margin:0;padding:24px;background:#0d0d0f;color:#f4f4f5;font:16px/1.5 -apple-system,sans-serif;text-align:center';
+          d.body.innerHTML = '<p style="margin:24vh 0 16px">Failed to load BG1. Check connection and try again.</p><button id=bg1-retry style="padding:12px 24px;border:0;border-radius:10px;background:#f59e0b;color:#111827;font:700 16px -apple-system,sans-serif;cursor:pointer">Retry</button>';
+          d.getElementById('bg1-retry').onclick = function () {
+            w.__bg1Loaded = 1;
+            d.body.style.cssText = '';
+            d.body.innerHTML = '';
+            var l = d.querySelector('link[rel=stylesheet]');
+            if (l && !l.sheet) l.href = u + 'bg1.css?r=' + Date.now();
+            load(1);
+          };
+        };
+        d.head.appendChild(s);
+      };
+      load();
     } else {
       location.href = u + 'start.html';
     }

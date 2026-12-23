@@ -45,6 +45,7 @@ header.text-white button:not(.bg-white\/90) {
   background-color: #121215;
   color: #f4f4f5;
   border-top: 1px solid #27272a;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .relative.font-semibold.text-white button {
@@ -134,6 +135,7 @@ header.text-white button:not(.bg-white\/90) {
 
 .sticky.top-0.-mx-3.bg-white {
   background-color: #0d0d0f !important;
+  z-index: 2;
 }
 
 [data-testid="shade"] > .bg-white,
@@ -244,6 +246,10 @@ h3.bg-yellow-400 {
   margin-bottom: 0;
 }
 
+.fixed.bottom-0 {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
 .fixed.bottom-0 button {
   background-color: #3b2314;
   border: 1.5px solid #d97706;
@@ -257,7 +263,101 @@ h3.bg-yellow-400 {
   transition: transform 120ms ease;
 }
 
-.fixed.bottom-0 button:active {
+.fixed.bottom-0 button:not(:disabled):active {
   transform: scale(0.985);
   background-color: #4f2f1a !important;
+}
+
+/* Missing utility classes referenced by bg1.js */
+.text-amber-400 {
+  color: #fbbf24;
+}
+
+.text-red-400 {
+  color: #f87171;
+}
+
+.text-emerald-400 {
+  color: #34d399;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
+
+.mr-1\.5 {
+  margin-right: calc(var(--spacing) * 1.5);
+}
+
+/* Prevent horizontal overflow in TipBoard dock & cards (overrides _aCss) */
+.fixed.inset-0 header.bg1-hdr > div.bg1-dock {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 6px 12px;
+  min-width: 0;
+}
+
+.fixed.inset-0 header.bg1-hdr > div.bg1-dock > div {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flex-1.overflow-auto .dividers > li.bg1-card .bg1-card-bot {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.flex-1.overflow-auto .dividers > li.bg1-card .bg1-standby {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flex-1.overflow-auto .dividers > li.bg1-card .bg1-ll-grp {
+  margin-left: auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+@media (max-width: 375px) {
+  .fixed.inset-0 header.bg1-hdr > div.bg1-dock {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .fixed.inset-0 header.bg1-hdr button.bg1-arm-btn {
+    padding: 0 9px !important;
+    font-size: 11px !important;
+    gap: 4px;
+  }
+
+  .fixed.inset-0 header.bg1-hdr button.bg1-pri-btn {
+    padding: 0 8px !important;
+    font-size: 11px !important;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+  }
+
+  .fixed.inset-0 .flex-1.overflow-auto .dividers > li.bg1-card {
+    padding: 12px !important;
+  }
+
+  .flex-1.overflow-auto .dividers > li.bg1-card .bg1-ll-grp {
+    gap: 4px;
+  }
+
+  .flex-1.overflow-auto .dividers > li.bg1-card .bg1-win-wrap {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .flex-1.overflow-auto .dividers > li.bg1-card button.bg1-ll-btn {
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
 }
